@@ -2,7 +2,7 @@
 
 Name:           guava
 Version:        33.3.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Google Core Libraries for Java
 # Most of the code is under Apache-2.0
 # Few classes are under CC0-1.0 grep for creativecommons
@@ -12,6 +12,8 @@ BuildArch:      noarch
 ExclusiveArch:  %{java_arches} noarch
 
 Source0:        https://github.com/google/guava/archive/v%{version}/guava-%{version}.tar.gz
+
+Patch:          guava-33.3.0-CVE-2026-102554.patch
 
 BuildRequires:  jurand
 %if %{with bootstrap}
@@ -112,6 +114,10 @@ sed -i /Xplugin:ErrorProne/d pom.xml
 %files testlib -f .mfiles-guava-testlib
 
 %changelog
+* Mon Oct 26 2026 Marian Koncek <mkoncek@redhat.com> - 33.3.0-6
+- CVE-2026-102554 guava: Google Guava: Denial of Service via unthrottled memory
+  allocation during deserialization memory allocation during deserialization
+
 * Fri Nov 29 2024 Mikolaj Izdebski <mizdebsk@redhat.com> - 33.3.0-3
 - Update javapackages test plan to f42
 
